@@ -1,6 +1,6 @@
 # Why collective readout cannot recover the missing information
 
-[Model and theorem](model.md) · [One-bit protocol](decoder.md)
+[Model and theorem](model.md) · [One-bit protocol](decoder.md) · [Sampled pairs](sampling.md)
 
 A large magnetization can mean that many dimers are triplets or that each triplet is strongly polarized. We will vary exchange with temperature to keep that mean fixed. The main difficulty is to bound what **all** the residual quantum fluctuations can reveal.
 
@@ -17,7 +17,7 @@ P_j=\sum_{l\ge j}t^{l-j}q_l,\qquad
 q_l=P_l-tP_{l+1}.
 ```
 
-Take $`P_{n+1}=0`$. The joint probability at $`l,m`$ is $`t^{l-m}q_l`$ for $`-l\le m\le l`$. The same subtraction works within each count block. It prevents counting the higher spins twice.
+Take $`P_{n+1}=0`$. The joint probability at $`l,m`$ is $`t^{l-m}q_l`$ for $`-l\le m\le l`$. The same subtraction works within each count block, including a block fixed by the sampled count. Fixing which pairs are sampled preserves the rotational invariance of the field-free weight. Equivalently, after the full shuffle, any two arrangements with the same total triplet count give the same conditional state. Averaging a partial count kernel over its hypergeometric law therefore gives a kernel of the total count. It prevents counting the higher spins twice.
 
 ### A thermometer that survives mixing
 
@@ -108,6 +108,24 @@ The last inequality is Cauchy–Schwarz with weights $`p_b(y)`$. Freeze the publ
 \frac{2\epsilon B}{|I_0|}\big(1+|I_0|\sqrt{CR}\big).
 ```
 
-This bound also holds after averaging over settings and decoder randomness. Choose $`\epsilon=c/(B\sqrt R)`$ so success is at most one half. The worst-case squared risk is at least $`\epsilon^2/2`$. Taking $`B=1`$ proves the untagged converse. Taking $`B=2^R`$ and adding the labeled lower bound proves the [one-bit lower bound](model.md). No local unbiasedness or regularity of the estimator is required.
+This bound also holds after averaging over settings and decoder randomness. Choose $`\epsilon=c/(B\sqrt R)`$ so success is at most one half. The worst-case squared risk is at least $`\epsilon^2/2`$. Taking $`B=1`$ proves the untagged converse. Taking $`B=2^R`$ proves the term $`c_1 4^{-R}/R`$ in the [one-bit lower bound](model.md) for every sampling budget. No local unbiasedness or regularity of the estimator is required.
 
-For a single shot with $`B`$ possible symbols, the risk has order $`n^{-1}+B^{-2}`$. To see the upper bound, quantize $`K/n`$ into $`B`$ equal bins. Clip the midpoint from below at $`p_*/2`$, divide $`M/n`$ by that value and invert the clipped polarization as before. On $`K/n\ge p_*/2`$ quantization changes polarization by $`O(1/B)`$ since $`|M|\le K`$. The complement has exponentially small probability. This explains why a binary indication of triplet number by itself is insufficient on one large sample.
+For a single shot with the **full count available at the source** and $`B`$ possible symbols, the risk has order $`n^{-1}+B^{-2}`$. To see the upper bound, quantize $`K/n`$ into $`B`$ equal bins. Clip the midpoint from below at $`p_*/2`$, divide $`M/n`$ by that value and invert the clipped polarization as before. On $`K/n\ge p_*/2`$ quantization changes polarization by $`O(1/B)`$ since $`|M|\le K`$. The complement has exponentially small probability. This explains why a binary indication of triplet number by itself is insufficient on one large sample.
+
+## Why sampling fewer pairs has a price
+
+Give the receiver more information on each shot. Supply $`k`$ labeled dimers and, independently, the remaining $`n-k`$ dimers with their spins shuffled. This suffices to simulate every allowed sampled procedure. Exchangeability lets us take the sampled pairs first, padding with unused labeled pairs if necessary. Random labels and a random ordering can be supplied independently. Apply the specified binary kernel on the sampled count, then uniformly shuffle *all* spins. Composing the earlier partial shuffle with this fresh full one gives the required uniform shuffle. The simulation preserves the joint law of the bit and the surviving quantum state.
+
+On the fixed-mean curve the four labeled probabilities are smooth and uniformly positive on $`I_0`$. Their one-pair information is bounded. The remainder contributes bounded information by the spin argument above, even when its size grows. An empty remainder contributes zero. The enlarged experiment has a fixed common eigenbasis, so over $`R`$ preparations its classical information is at most $`CR(k+1)`$. Parameter-independent measurements or simulations cannot improve a test on the full eigenvalue record.
+
+For its law $`P_b`$, the squared Euclidean norm of the derivative of $`\sqrt{P_b}`$ equals a quarter of that information. Zero masses outside the fixed support may be dropped. Integrating this derivative along a short segment in $`I_0`$ gives
+
+```math
+\begin{aligned}
+\mathrm{TV}(P_b,P_{b+h})
+&\le \|\sqrt{P_b}-\sqrt{P_{b+h}}\|_2\\
+&\le |h|\sqrt{CR(k+1)}/2 .
+\end{aligned}
+```
+
+The first inequality follows by factoring each difference of masses and applying Cauchy–Schwarz. Take $`h=c_2/\sqrt{kR}`$ for a small fixed positive $`c_2`$. Both parameters fit in the interval and total variation is at most one half. Even an optimal equal-prior test errs with probability at least one quarter. Choosing the parameter closer to the estimated inverse temperature costs at least $`h^2/4`$ in squared error on each mistake. Thus the risk is at least $`c_2^2/(16kR)`$. Combining with the transcript bound gives both terms of the [sampling converse](model.md).

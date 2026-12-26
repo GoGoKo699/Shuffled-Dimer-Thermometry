@@ -1,10 +1,12 @@
-# Reproduce the four-spin check and the decoder
+# Reproduce the full and sampled thermometers
 
 Run from the repository root with Python 3.10 or later and NumPy. The reference run used NumPy 2.3.5 on CPU. No data files, network, accelerator or quantum device are needed.
 
 ```sh
 python3 -B examples/check.py
 python3 -B examples/thermometer.py
+python3 -B examples/check_sampled.py
+python3 -B examples/sampled.py
 ```
 
 ## Two independent calculations
@@ -37,3 +39,24 @@ python3 -B examples/thermometer.py --pairs 256 --shots 256 --beta 1.1 --seed 19
 ```
 
 The example uses the full resolution choice N = n and illustrative angle scale 0.35. It does not optimize constants, cap resolution for short records, or certify that angle for every parameter range. One seeded run cannot establish minimax scaling. The uniform proof and sufficient precision bounds are in the [scientific account](../science/README.md).
+
+## Check the sampled-pair correction
+
+[check_sampled.py](../examples/check_sampled.py) tests the [sampling proof](../science/sampling.md) and the [scaled recurrences](../science/resources.md). Each test uses absolute tolerance $`10^{-10}`$ with zero relative tolerance.
+
+* **All possible total counts.** Eight designs cover a single pair, sparse visits, half-tray sampling, almost complete and complete sampling. Given each total count, convolve individual triplet projections and sum the sampling probabilities, four phases and two binary outcomes. Compare the signal mean and the correction mean. The maximum absolute discrepancy in a reference run was below $`5\times10^{-15}`$.
+* **Every magnetization on eight pairs.** For each possible positive sample size, enumerate products of centered indicators. Use a 512-point circle to extract coefficients independently of either recurrence. The largest discrepancy from the decoder was below $`2\times10^{-15}`$. This finite contour computation is a numerical reference, with no general quadrature guarantee.
+* **Physical four-spin check.** Apply the controlled phase to either of two intact dimers and average each unnormalized outcome over all 24 spin permutations. Both choices yield the same shuffled branches. Forgetting the bit returns the original shuffled state. For the full projection readout, the mean corrected signal had magnitude below $`2\times10^{-16}`$.
+
+For 12 pairs with three sampled, five actual triplets, angle 0.3 and inverse temperature 0.7, the uncorrected conditional mean and the correction mean are both approximately $`0.973460998090+0.000261738117i`$. The discrepancy from a constant of one is large enough to see directly. The test uses the true count only to form the conditional law.
+
+## Run the partial-access estimator
+
+[sampled.py](../examples/sampled.py) uses the same exchange sequence as the full-tray example. It draws the sampled count from its hypergeometric law. Neither count appears in the receiver record. With seed 7, 32 of 128 pairs and 512 shots, the estimate was 0.617188 for a true value of 0.8. Its absolute residual was 0.016817. A small empirical residual on one noisy run need not give a small temperature error.
+
+```sh
+python3 -B examples/sampled.py --degree 16
+python3 -B examples/sampled.py --sample 8 --resolution 4 --seed 19
+```
+
+The first command reproduces the reported estimate at the displayed precision with just 16 degrees. The second changes both access and phase resolution. By default the script uses all degrees and resolution equal to the sample size. The scale 0.25, degree 16 and floating-point arithmetic are illustrative choices. For much larger inputs a full expansion can overflow even when the sum is bounded. The proof specifies a shot-dependent cutoff and precision, and does not rely on fixed machine precision.
