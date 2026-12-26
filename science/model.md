@@ -1,6 +1,6 @@
 # What a shuffled sample contains
 
-[Science map](README.md) · [Converse](converse.md) · [One-bit protocol](decoder.md)
+[Science map](README.md) · [Converse](converse.md) · [One-bit protocol](decoder.md) · [Sampling proof](sampling.md)
 
 ## Experiment
 
@@ -28,7 +28,7 @@ p=\frac{D_\beta}{D_\beta+e^{\beta J}},\qquad
 a_b=\frac{2\sinh b}{D_b}.
 ```
 
-Then $`K`$ is binomial with parameters $`n,p`$. Conditional on $`K=k`$, the law of $`M`$ is the sum of $`k`$ independent projections with weights $`e^{\beta m}/D_\beta`$. In particular
+Then $`K`$ is binomial with parameters $`n,p`$. Conditional on $`K=q`$, the law of $`M`$ is the sum of $`q`$ independent projections with weights $`e^{\beta m}/D_\beta`$. In particular
 
 ```math
 \mathbb E[M\mid K]=K a_\beta,\qquad
@@ -41,29 +41,33 @@ Both $`p`$ and $`1-p`$ have positive lower bounds. The derivative $`a'_b`$ is th
 
 * **Labeled.** The receiver gets the original dimers with known pairing.
 * **Shuffled.** Each preparation undergoes an independent uniform hidden permutation of all individual spins. All spins remain available. No external reference stores the permutation.
-* **One bit.** Before each shuffle, the source may copy a classical binary statistic of $`K`$ to a record. Given an independent public setting and $`K=k`$, use an arbitrary parameter-independent binary kernel. Each count block of the input is simply reweighted by this probability. The source cannot replace spins, rotate within blocks, or communicate through timing or other settings. The receiver gets the bit as well as the shuffled sample.
+* **One bit with a sampling budget.** Before each shuffle the source may sample up to $`k`$ intact pairs uniformly without replacement, $`1\le k\le n`$. The sample size and settings are independent of the tray. Let $`H`$ count triplets in this subset. Given the settings, use a parameter-independent binary kernel of $`H`$. It reweights the Gibbs blocks of this sampled count and leaves states within each block unchanged. The receiver gets the bit and the entire shuffled sample. The subset carries no data about the new positions. At $`k=n`$ the source can use $`H=K`$, the count in the original full-tray protocol.
 
-The third rule defines a **passive** measurement. Even preserving the numerical value of $`K`$ would be too weak a restriction if the apparatus could also write a message into the spins. The [Ramsey circuit](resources.md) implements the stipulated instrument on the Gibbs inputs. All receivers may use arbitrary joint quantum measurements over all available systems. The achievable one-bit procedure uses only the field-axis total after mixing.
+The third rule defines a **passive** measurement. The source cannot replace spins, rotate within a count block, preserve a label through the shuffle, or communicate through timing, settings or other records. Each shot uses its own binary kernel with independent public settings and no other information passed from the source. Discarding the bit restores the shuffled Gibbs sample. The [Ramsey circuit](resources.md) implements the rule on these inputs. Receivers may perform arbitrary joint quantum measurements. The attaining one-bit procedure measures just the total projection after mixing.
 
 ## Global risk theorem
 
-For each experiment let $`\mathcal R`$ be the infimum over allowed procedures of the supremum over $`\beta,J_1,\dots,J_R`$ of $`\mathbb E[(\widehat\beta-\beta)^2]`$. The expectation includes measurement, setting and shuffle randomness. For integers $`n,R\ge1`$,
+Let $`\mathcal R`$ be the infimum over permitted procedures of the supremum over $`\beta,J_1,\dots,J_R`$ of $`\mathbb E[(\widehat\beta-\beta)^2]`$. The expectation includes sampling, setting, measurement and shuffle randomness. For integers $`n,R\ge1`$ the labeled and shuffled risks are
 
 ```math
 \mathcal R_{\rm lab}\asymp\frac{1}{nR},
 \qquad
-\mathcal R_0\asymp\frac{1}{R},
+\mathcal R_0\asymp\frac{1}{R}.
 ```
+
+With one bit per shot and at most $`k`$ sampled pairs per shot,
 
 ```math
-\frac{c}{R}\max\{n^{-1},4^{-R}\}
-\le \mathcal R_1
-\le \frac{C}{nR}+C e^{-\gamma R}.
+\frac{c_1}{R}\max\{k^{-1},4^{-R}\}
+\le \mathcal R_1(k)
+\le \frac{C}{kR}+C e^{-\gamma R}.
 ```
 
-Positive constants depend only on the fixed parameter intervals. Subscripts 0 and 1 count saved bits per shot. The lower bounds hold even with one fixed unknown exchange. The upper bounds allow the whole sequence above. The same orders apply to temperature itself by the bounded derivatives of inversion on the compact interval.
+Positive constants depend only on the fixed parameter intervals. The lower bounds hold even with a single unknown exchange fixed across all shots. The upper bounds allow the entire preassigned exchange sequence above. Bounded derivatives of inversion in both directions give the same orders for temperature itself. A zero sampling budget provides only a data-independent bit and gives the shuffled risk.
 
-Consequently $`R\ge C_0\log(2n)`$ suffices to recover the labeled rate. Achieving that rate up to a fixed factor requires $`R\ge(\log_2 n)/2-O(1)`$. The exponential constants in the bounds need not coincide. All logarithms without a base are natural.
+In particular $`R\ge C_0\log(2k)`$ suffices for risk $`\Theta(1/(kR))`$. Reaching this order up to a fixed factor requires $`R\ge(\log_2 k)/2-O(1)`$. The optimal exponential constants for short records remain open. All logs without a base are natural.
+
+**How many pairs does labeled precision require?** Even if one measures all the surviving spins together, achieving $`O(1/(nR))`$ requires $`k=\Omega(n)`$. For $`R\ge C_0\log(2n)`$ any fixed positive fraction of the original pairs suffices. For instance sampling around $`\sqrt n`$ pairs gives risk of order $`1/(\sqrt n R)`$ in this many-shot regime. The bit budget is identical in these examples.
 
 ### Benchmark with labels
 
@@ -71,4 +75,4 @@ Measure singlet versus triplet and the projection of each dimer jointly. Divide 
 
 For the lower bound fix an interior exchange. All the states commute in the same pair basis. The log partition function has bounded second derivative, the energy variance, so the relative entropy between two nearby one-pair laws is at most a constant times their squared inverse-temperature difference. Choose interior inverse temperatures separated by a small constant times $`1/\sqrt{nR}`$. Additivity and Pinsker's inequality keep total variation below one half. A closer-point test from any estimate incurs squared error at least one quarter of the squared spacing on a wrong decision. This proves the lower bound even with labels. The same bound transfers by simulation to both other experiments.
 
-The remaining bounds follow from [the reduced experiment](converse.md) and [the global decoder](decoder.md).
+The [reduced experiment](converse.md) gives the converse. The [whole-tray decoder](decoder.md) supplies the inverse root and the estimation argument. The [sampling proof](sampling.md) identifies and cancels the extra fluctuations introduced by partial access.

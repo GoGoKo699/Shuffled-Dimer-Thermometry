@@ -1,6 +1,6 @@
-# A single bit and a global decoder
+# A single bit from the full tray
 
-[Model](model.md) · [Lower bounds](converse.md) · [Circuit and precision](resources.md)
+[Model](model.md) · [Lower bounds](converse.md) · [Sampling proof](sampling.md) · [Circuit and precision](resources.md)
 
 The encoder knows which spins are paired. It does not know the temperature, the exchange or the eventual magnetization. Its job is to supply a reference for the fluctuating number of triplets. An ordinary threshold on that count can saturate far from a nominal operating point. Instead we measure one randomly chosen component of a phase and compare it to a function of the measured magnetization.
 
@@ -72,10 +72,10 @@ This proves the desired upper bound by the triangle inequality. Two different co
 
 **Nearby candidates.** If $`|D|\le1`$, all the imaginary parts have the sign of $`D`$. Using $`|\sin x|\ge |x|/2`$ on that range, independence and $`\mathbb E S=1/2`$, the absolute average imaginary part is at least $`|D|p_*/4`$. The error above is smaller than half this bound for small enough $`c`$. Since $`N\ge1`$, this choice is uniform.
 
-**Distant candidates.** Suppose $`|D|\gt1`$. For a continuous uniform setting, the mean real deficit at count $`k`$ would equal
+**Distant candidates.** Suppose $`|D|\gt1`$. For a continuous uniform setting, the mean real deficit at count $`K`$ would equal
 
 ```math
-1-\frac{\sin x}{x},\qquad x=D k/n,
+1-\frac{\sin x}{x},\qquad x=D K/n,
 ```
 
 with value zero at zero. On $`|x|\ge p_*/2`$ it is bounded below by some $`\eta\gt0`$ by continuity, strict positivity and its limit one. Since $`K/n\le1`$ and its mean is at least $`p_*`$, the event $`K/n\ge p_*/2`$ has probability at least $`p_*/2`$. The midpoint average of $`\cos(Sx)`$ differs from the integral by at most $`|x|/(4Q)`$ by its Lipschitz bound. This is at most $`c\sup |h|/64`$. Choose $`c`$ so that this discretization error and the logarithm error together are below $`\eta p_*/4`$. The real deficit remains uniformly positive.
@@ -88,13 +88,13 @@ This argument gives a single choice of angle scale over the whole rectangle. Nei
 
 Divide $`I`$ into $`\lceil |I|\sqrt{NR}\rceil`$ equal intervals. At the grid points minimize the modulus of the sample mean of $`T_b`$ minus one. Break ties toward the lower candidate. The mesh is comparable to $`1/\sqrt{NR}`$ with constants allowed to depend on $`I`$.
 
-The closest grid point has population residual at most $`C/\sqrt R`$. A point $`k`$ grid steps from it has population residual at least $`c_1\min\{k/\sqrt R,1\}`$ for $`k\ge2`$. For sufficiently large $`R`$ and $`k`$ beyond a fixed constant, winning against the nearest point requires a deviation at one of those two candidates of at least a constant times $`\min\{k/\sqrt R,1\}`$. Apply Hoeffding's inequality to real and imaginary parts of the bounded independent shots. The two candidates need not be independent. The chance this point wins is at most
+The closest grid point has population residual at most $`C/\sqrt R`$. A point $`j`$ grid steps from it has population residual at least $`c_1\min\{j/\sqrt R,1\}`$ for $`j\ge2`$. For sufficiently large $`R`$ and $`j`$ beyond a fixed constant, winning against the nearest point requires a deviation at one of those two candidates of at least a constant times $`\min\{j/\sqrt R,1\}`$. Apply Hoeffding's inequality to real and imaginary parts of the bounded independent shots. The two candidates need not be independent. The chance this point wins is at most
 
 ```math
-C\exp[-\kappa\min\{k^2,R\}].
+C\exp[-\kappa\min\{j^2,R\}].
 ```
 
-For $`k\le\sqrt R`$, sum this tail times $`C(k+1)^2/(NR)`$, counting at most two grid points at a given distance. The finitely many closest points contribute $`O(1/(NR))`$ directly. For farther candidates charge the squared diameter of $`I`$ and count the grid points. Increasing the constant covers small $`R`$ as well. The risk is at most
+For $`j\le\sqrt R`$, sum this tail times $`C(j+1)^2/(NR)`$, counting at most two grid points at a given distance. The finitely many closest points contribute $`O(1/(NR))`$ directly. For farther candidates charge the squared diameter of $`I`$ and count the grid points. Increasing the constant covers small $`R`$ as well. The risk is at most
 
 ```math
 \frac{C}{NR}+C\sqrt{NR}\,e^{-\kappa R}.

@@ -62,7 +62,7 @@ Uses M02, M08 · [Collective bound](../science/converse.md)
 
 ### M10 · What is a passive record?
 
-Describe a binary kernel on count blocks and explain why erasing its outcome returns the sample. The bit changes available information without writing into the spins.
+Draw a subset of pairs. Distinguish its count H from the full count K and describe a binary kernel on H. Explain why erasing its outcome returns the sample. The bit changes available information without writing into the spins.
 
 Uses M05, M08 · [Model and benchmarks](../science/model.md)
 
@@ -130,13 +130,13 @@ Uses M15, M19 · [Collective bound](../science/converse.md)
 
 ### M21 · How many hypotheses can a transcript separate?
 
-Integrate the score bound and charge one possible estimate per transcript and observed spin record. The global risk floor forces logarithmically many preparations.
+Integrate the score bound and charge one possible estimate per transcript and observed spin record. Then give the receiver k labeled pairs and shuffle the remainder. Separate the floor from the transcript length and the floor from limited pair access.
 
 Uses M10, M11, M20 · [Collective bound](../science/converse.md)
 
 ### M22 · How does a probe count without storing a count?
 
-Track the relative phase through the controlled triplet operations. The conditional phase supplies a reference for M.
+Track the relative phase through k controlled triplet operations. Draw a two-pair example and decide which count controls the phase.
 
 Uses M10, M12 · [Physical implementation](../science/resources.md)
 
@@ -148,21 +148,21 @@ Uses M22 · [Decoding argument](../science/decoder.md)
 
 ### M24 · What must the receiver invert?
 
-Solve the triplet generating function near one and justify the branch choice. The conditional mean of the statistic equals one at truth.
+Solve the triplet generating function near one and justify the branch choice. For full access the conditional mean of the statistic equals one at truth. With partial access compute the characteristic function of the centered sampled count.
 
 Uses M04, M05, M23 · [Decoding argument](../science/decoder.md)
 
-### M25 · Why are negative exponents safe?
+### M25 · How can the total magnetization correct sampling error?
 
-Use the real part of the logarithm of the root to bound all allowed powers. The moment can be estimated with bounded observations.
+Expand products of centered indicators without replacement. Recover their expectation from coefficients of the inverse root raised to M. Bound the terms on circles of radius proportional to degree divided by tray size, including negative M.
 
-Uses M24 · [Decoding argument](../science/decoder.md)
+Uses M10, M24 · [Sampling correction](../science/sampling.md)
 
 ### M26 · What detects nearby temperatures?
 
 Bound the signed imaginary part before phases wrap and track the remainder that vanishes on the diagonal. The local slope increases with the chosen resolution.
 
-Uses M25 · [Decoding argument](../science/decoder.md)
+Uses M25 · [Uniform separation](../science/sampling.md)
 
 ### M27 · How are phase ambiguities removed?
 
@@ -172,18 +172,18 @@ Uses M26 · [Decoding argument](../science/decoder.md)
 
 ### M28 · How does a grid give a risk guarantee?
 
-Compare each point with a near-true candidate, sum squared distances and reduce resolution for short records. The global tail explains the logarithmic crossover.
+Compare each point with a near-true candidate, sum squared distances and reduce resolution for short records. Replace the whole-tray resolution cap n by the sampling cap k.
 
 Uses M11, M26, M27 · [Decoding argument](../science/decoder.md)
 
 ### M29 · Which resources scale with tray size?
 
-Count pair interactions, control information and measurement bits. Propagate phase errors to a residual bound. One saved bit still requires access to every original pair.
+Count pair interactions, control information and measurement bits. Propagate phase errors and the truncation of the correction to a residual bound. Compare the cost of k visits with the cost of measuring all 2n shuffled spins.
 
 Uses M22, M25, M28 · [Physical implementation](../science/resources.md)
 
 ### M30 · What has the bit restored?
 
-Combine all three risks, identify the unmatched exponential constants and explain what changes under a known exchange or a persistent matching. This connects the measurement restriction to the global statistical result.
+Explain why any fixed positive sampling fraction suffices for the labeled rate after sufficiently many preparations. Identify why a vanishing fraction fails even then. State what remains open about the short-record exponent.
 
 Uses M06, M15, M21, M28, M29 · [Model and benchmarks](../science/model.md)

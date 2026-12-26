@@ -7,9 +7,10 @@ A spin pair can have zero field projection for two different reasons. It may be 
 | Which quantity is estimated and which operations are allowed? | [Gibbs weights, passive records and the risk theorem](model.md) |
 | Could a collective measurement infer the missing count? | [The two-integer experiment and a bounded information direction](converse.md) |
 | Why is one bit useful at an unknown temperature? | [Conditional generating functions and a global risk bound](decoder.md) |
-| How precise must the phase be? | [Probe implementation, costs and limitations](resources.md) |
+| How many pairs must the probe visit? | [Sampling law and exact correction from magnetization](sampling.md) |
+| How precise must the phase and offline computation be? | [Probe implementation, costs and limitations](resources.md) |
 
-The lower bound first reduces a quantum problem to an exact probability law. It then finds a curve of temperatures and exchanges with the same mean magnetization. The upper bound uses a different conditional law, the distribution of magnetization at a specified triplet count. Its generating function gives a decoder whose expected output at the true temperature is the same even if the exchange drifts.
+The lower bound first reduces a quantum problem to an exact probability law. It then finds a curve of temperatures and exchanges with the same mean magnetization. The upper bound uses a different conditional law, the distribution of magnetization at a specified triplet count. With full access its generating function gives a signal whose mean at truth is one even if exchange drifts. Sampling only some pairs introduces a count-dependent bias. A second function of the same magnetization cancels it. The resulting rate scales with the number of sampled pairs, which can be much smaller than the tray.
 
 For a four-spin example see the [tutorial](../learning/TUTORIAL.md). For the scope of earlier work see the [comparison](../references/RELATED_WORK.md). The [verification guide](../verification/README.md) separates numerical checks from the analytical argument.
 

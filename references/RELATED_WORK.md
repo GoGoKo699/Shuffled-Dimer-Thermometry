@@ -18,10 +18,18 @@ Two related experiments illustrate the importance of the input promise. [Quantum
 
 ## What does one bit buy?
 
-[Hovhannisyan et al.](https://arxiv.org/pdf/2011.10513v2) show that binary coarse graining can retain extensive thermal information, with a fraction $`2/\pi`$ in the Gaussian limit for a split at the mean. The present task uses a different resource. The encoder sees triplet number, the receiver retains the shuffled spins, and the temperature can be anywhere in a fixed interval. The encoder cannot threshold the full energy using the true exchange.
+[Hovhannisyan et al.](https://arxiv.org/pdf/2011.10513v2) show that binary coarse graining can retain extensive thermal information, with a fraction $`2/\pi`$ in the Gaussian limit for a split at the mean. The present task uses a different resource. The encoder sees a sampled triplet count, the receiver retains the shuffled spins, and the temperature can be anywhere in a fixed interval. The encoder cannot threshold the full energy using the true exchange.
 
 [Dorner et al.](https://doi.org/10.1103/PhysRevLett.110.230601) use a probe qubit to extract a characteristic function by Ramsey interferometry. This is the physical primitive here. The [decoder](../science/decoder.md) matches it to the conditional generating function of a second observable. At the true parameter the resulting moment is independent of every realized count.
 
 [Cai and Wei](https://www.jmlr.org/papers/v25/21-0316.html) separate localization from refinement in distributed Gaussian mean estimation. Their communication tradeoff anticipates a logarithmic cost to localize at a small noise scale. Triplet counts alone do not even identify inverse temperature with unknown exchange. Here an unrestricted quantum observation accompanies the message, and its residual information must be bounded before counting possible bit transcripts.
+
+## Which measurements can use a small part of a sample?
+
+[De Pasquale and Stace](https://arxiv.org/pdf/1807.05762#page=7) discuss the temperature information available in a reduced state in Eq. (15). In the [sampling experiment](../science/sampling.md) the receiver eventually holds every spin. The limitation is how many pair identities can be used to create a single classical record before the shuffle. Discarding the unvisited spins would change the experiment and could invalidate a bound on the whole receiver.
+
+[Mehboudi et al.](https://arxiv.org/abs/2108.05932) study global Bayesian thermometry with designed interactions and feedback. Here the Hamiltonian family is supplied, the loss is a supremum over a temperature interval and unknown exchanges, and the settings are independent of the samples. The question is how the useful sample size changes with the number of intact pairs visited at fixed record length.
+
+The hypergeometric sampling law and elementary symmetric polynomials used in the correction follow by subset counting. The additional step here is to recover their conditional average from one observed magnetization via inverse generating functions and to bound the correction uniformly. A phase evaluated at the mean sampled count misses the fluctuations. The matching converse charges even the information in the unvisited, shuffled spins.
 
 The result concerns this joint measurement and inference problem. It gives neither a sharp leading efficiency nor an optimal general theory of compressed thermometry.

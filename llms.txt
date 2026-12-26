@@ -1,18 +1,19 @@
 # Shuffled dimer thermometry
 
-What can a single pre-shuffle bit recover when the Zeeman field is known and exchange is unknown? Read README.md for the rate comparison.
+How many intact pairs must a one-bit probe sample before a fresh shuffle when the field is known and exchange is unknown? Read README.md for the rate comparison.
 
 ## Questions and proofs
 
 - Exact assumptions, loss, uniform constants and labeled baseline: science/model.md.
-- Can a joint measurement beat the no-record limit? science/converse.md gives the full commuting experiment, fixed-mean path, second difference argument and global transcript lower bound.
-- How does the bit achieve global precision? science/decoder.md proves conditional cancellation and the nearby and distant candidate bounds, including resolution selection at small shot counts.
-- What is paid for? science/resources.md specifies passive readout, ordered pair access, phase accuracy, public settings and offline decoding.
+- Can a joint measurement beat the no-record limit? science/converse.md gives the full commuting experiment, fixed-mean path, second difference argument and global transcript lower bound. Giving the sampled dimers to the receiver bounds the gain from k pair visits.
+- How does the bit achieve global precision with full access? science/decoder.md proves conditional cancellation and the nearby and distant candidate bounds, including resolution selection at small shot counts.
+- With k of n intact pairs, science/sampling.md derives exact centering from the magnetization alone, uniform bounds on the correction and risk of order 1/(kR) after C log(2k) preparations.
+- What is paid for? science/resources.md specifies passive readout, ordered pair access, phase accuracy, public settings and scaled recurrences for the offline decoder.
 - Start a connected reading at science/README.md. For earlier results use references/RELATED_WORK.md and references/references.bib.
 
 ## Study and reproduction
 
 - learning/README.md links learning/BRIDGE.md, learning/MILESTONES.md (M01–M30) and learning/TUTORIAL.md. Start with the four-spin example.
-- verification/README.md gives commands, expected results and limitations for examples/check.py and examples/thermometer.py.
+- verification/README.md gives commands, expected results and limitations for examples/check.py, examples/thermometer.py, examples/check_sampled.py and examples/sampled.py.
 
 Do not equate one bit per preparation with one bit for the whole experiment. All shuffled spins remain available. The pairing changes independently each shot. The encoder cannot write into the spins. Directional Fisher information differs from a global risk. The exact logarithmic threshold constant is open.

@@ -27,4 +27,10 @@ Now ask which energy measurement is available. Each dimer contributes a field pr
 2. Replace local unbiased estimation by a global squared risk on an interval. The likelihood envelope argument applies even to a biased or discretized estimate.
 3. Compare a passive binary record with no record. At fixed triplet count the receiver knows the *form* of the conditional projection law. The [inverse generating function](../science/decoder.md) turns that knowledge into a bounded statistic.
 
+## What does local access mean here?
+
+Read [Eq. (15) on p. 7](https://arxiv.org/pdf/1807.05762#page=7), which measures thermal sensitivity through a reduced state. Imagine marking the pairs a probe visited. What part of the system is finally measured? In this experiment all the spins survive, but the shuffle destroys the marking. The field-axis sum includes the unmarked spins too.
+
+Give the receiver the marked pairs with their labels and shuffle the others first. A final shuffle can still reproduce the actual experiment. Along the fixed-mean curve, the marked pairs contribute bounded information per pair, while all the other spins together contribute bounded information per tray. This is the starting point for the [sampling converse](../science/converse.md). The [matching protocol](../science/sampling.md) extracts the corresponding precision with one bit, without actually sending those labels.
+
 Try [the four-spin calculation](TUTORIAL.md) before reading the full information bound. The chapter supplies the estimation framework. The passive record and the global rate comparison are developed in this project.
