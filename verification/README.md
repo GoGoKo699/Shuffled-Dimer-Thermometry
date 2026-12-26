@@ -35,7 +35,8 @@ These are **directional** information values. Each column follows a prescribed c
 The reference estimate is 0.800690, with squared error about 4.76 × 10⁻⁷ and absolute moment residual 0.03329. To vary the sample size and random stream, try
 
 ```sh
-python3 -B examples/thermometer.py --pairs 256 --shots 256 --beta 1.1 --seed 19
+python3 -B examples/thermometer.py --pairs 256 --shots 256 \
+  --beta 1.1 --seed 19
 ```
 
 The example uses the full resolution choice N = n and illustrative angle scale 0.35. It does not optimize constants, cap resolution for short records, or certify that angle for every parameter range. One seeded run cannot establish minimax scaling. The uniform proof and sufficient precision bounds are in the [scientific account](../science/README.md).
