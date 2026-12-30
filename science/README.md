@@ -15,3 +15,6 @@ The lower bound first reduces a quantum problem to an exact probability law. It 
 For a four-spin example see the [tutorial](../learning/TUTORIAL.md). For the scope of earlier work see the [comparison](../references/RELATED_WORK.md). The [verification guide](../verification/README.md) separates numerical checks from the analytical argument.
 
 [Project overview](../README.md)
+
+
+**[How long should the probe visit the tray?](../science/dephasing.md)** — For known dephasing γ per pair, the effective number of visits is b = min{k, 1+1/γ}. Once the budget reaches that scale, longer coherent tours cannot improve the minimax order.

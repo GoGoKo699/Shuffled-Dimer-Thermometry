@@ -17,3 +17,6 @@ How many intact pairs must a one-bit probe sample before a fresh shuffle when th
 - verification/README.md gives commands, expected results and limitations for examples/check.py, examples/thermometer.py, examples/check_sampled.py and examples/sampled.py.
 
 Do not equate one bit per preparation with one bit for the whole experiment. All shuffled spins remain available. The pairing changes independently each shot. The encoder cannot write into the spins. Directional Fisher information differs from a global risk. The exact logarithmic threshold constant is open.
+
+
+**[How long should the probe visit the tray?](science/dephasing.md)** — For known dephasing γ per pair, the effective number of visits is b = min{k, 1+1/γ}. Once the budget reaches that scale, longer coherent tours cannot improve the minimax order.

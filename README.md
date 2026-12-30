@@ -6,6 +6,9 @@ With enough preparations, the worst-case mean-square error scales inversely with
 
 The useful bit says something about **how many pairs can carry magnetization**. A singlet contributes zero. A triplet has three possible field-axis projections, +1, 0 and −1. The receiver measures total magnetization. The bit helps separate the prevalence of triplets from how strongly each is polarized.
 
+
+**[How long should the probe visit the tray?](science/dephasing.md)** — For known dephasing γ per pair, the effective number of visits is b = min{k, 1+1/γ}. Once the budget reaches that scale, longer coherent tours cannot improve the minimax order.
+
 ## What changes with pair access?
 
 Each of $`R`$ independent preparations undergoes its own uniform permutation of all $`2n`$ spins. The magnetic field fixes the energy unit. The exchange sequence can vary and is fixed before the random settings are chosen.
