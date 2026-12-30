@@ -187,3 +187,6 @@ Uses M22, M25, M28 · [Physical implementation](../science/resources.md)
 Explain why any fixed positive sampling fraction suffices for the labeled rate after sufficiently many preparations. Identify why a vanishing fraction fails even then. State what remains open about the short-record exponent.
 
 Uses M06, M15, M21, M28, M29 · [Model and benchmarks](../science/model.md)
+
+
+**Apply the final milestone.** Find the effective visit count at γ = 1/√k and compare a full tour with a shortened tour. [Check the argument](../science/dephasing.md).

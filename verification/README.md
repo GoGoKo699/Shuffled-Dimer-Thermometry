@@ -61,3 +61,6 @@ python3 -B examples/sampled.py --sample 8 --resolution 4 --seed 19
 ```
 
 The first command reproduces the reported estimate at the displayed precision with just 16 degrees. The second changes both access and phase resolution. By default the script uses all degrees and resolution equal to the sample size. The scale 0.25, degree 16 and floating-point arithmetic are illustrative choices. For much larger inputs a full expansion can overflow even when the sum is bounded. The proof specifies a shot-dependent cutoff and precision, and does not rely on fixed machine precision.
+
+
+Run [the how long should the probe visit the tray? check](../verification/check_dephasing.py) with `python3 -B verification/check_dephasing.py` from the root. The example tests the formulas in [the derivation](../science/dephasing.md).
